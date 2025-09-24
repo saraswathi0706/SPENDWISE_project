@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Credit Card Payment</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .card-preview {
+      background: linear-gradient(to right, #4a00e0, #8e2de2);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .card-preview div {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card-preview">
+      <div id="cardNumber">•••• •••• •••• ••••</div>
+      <div id="cardName">Cardholder Name</div>
+      <div id="cardExpiry">MM/YY</div>
+    </div>
+    <input type="text" placeholder="Card Number" oninput="updateCard('cardNumber', this)">
+    <input type="text" placeholder="Name" oninput="updateCard('cardName', this)">
+    <input type="text" placeholder="MM/YY" oninput="updateCard('cardExpiry', this)">
+    <button onclick="alert('Payment Submitted!')">Pay Now</button>
+  </div>
+
+  <script>
+    function updateCard(id, input) {
+      document.getElementById(id).textContent = input.value || document.getElementById(id).dataset.default;
+    }
+  </script>
+</body>
+</html>
